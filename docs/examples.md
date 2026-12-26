@@ -4,6 +4,7 @@ Use these public examples to understand one workflow at a time. Follow each repo
 
 | Example | What to inspect |
 |---|---|
+| [Checkout and order history](../examples/checkout/) | Three passing offers and a negative control that detects a lost discount in history |
 | [qmax-mcp demo](https://github.com/Quality-Max/qmax-mcp/tree/main/demo) | Page observations, chosen locators, generated reproduction, and the execution result |
 | [9lives repair recording](https://github.com/Quality-Max/9lives/blob/main/demo/heal.gif) | The original failure, repair proposal, rerun, and final diff; 9lives is a prototype |
 | [Grader examples](https://github.com/Quality-Max/qualitymax-grader#live-example) | Why different tests receive different grades; a static grade does not establish application correctness |

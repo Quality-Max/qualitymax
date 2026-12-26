@@ -1,0 +1,25 @@
+name: Checkout example
+on:
+  pull_request:
+    paths: ['examples/checkout/**', '.github/workflows/checkout-example.yml']
+  push:
+    branches: [main]
+    paths: ['examples/checkout/**', '.github/workflows/checkout-example.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: examples/checkout
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - run: node verify-defect.js
