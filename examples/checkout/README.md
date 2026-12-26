@@ -45,3 +45,60 @@ server persistence. Check that separately after starting a new session.
 [Discover a staging flow](https://docs.qualitymax.io/discovery-generation/) ·
 [QualityMax Cloud setup](https://docs.qualitymax.io/qualitymax-cloud/) ·
 [Inspect a saved failure](https://docs.qualitymax.io/execution/#inspect-a-saved-run-with-mcp)
+
+## Managed run record
+
+On December 26, 2026, we served the [same shop](checkout.spec.js) at two
+temporary URLs. The second page set `window.dropDiscount = true`. Both pages
+started at Order 41. No sign-in or payment was involved.
+
+We approved discovery for the coupon journey only. The crawl stopped before
+creating cases because its host could not start a sandboxed browser. We entered
+one case manually and used QualityMax Cloud to generate Playwright from it.
+We replaced the base URL fallback with the known fixture URL. Between the two
+completed checks we changed only that URL.
+
+| Managed attempt | Checkout | Reopened Order 41 | Recorded duration |
+| --- | --- | --- | --- |
+| First control | Not reached | Not reached | 30.83 s |
+| Restored control | $20.00 | $20.00 | 18.30 s |
+| Broken page | $20.00 | $25.00 instead of $20.00 | 28.68 s |
+
+The first run timed out waiting for the offer. Both URLs returned HTTP 502
+when checked and the fixture server was down. We restarted the server and
+verified both pages before repeating the control. The times are individual
+execution durations. They do not measure throughput or billable minutes.
+We could not verify the total charge or hosted browser and runner versions.
+
+This excerpt inlines the two button locators. Navigation, step wrappers and
+intermediate visibility checks are omitted. The public spec above is a
+separate hand-written reproduction with two additional cases.
+
+```js
+await page.getByLabel('Offer').selectOption('coupon');
+await expect(page.getByTestId('checkout-total')).toHaveText('$20.00');
+await page.getByRole('button', { name: 'Save test order' }).click();
+await page.getByLabel('Offer').selectOption('full');
+await expect(page.getByLabel('Offer')).toHaveValue('full');
+await page.getByRole('button', { name: 'Order 41' }).click();
+await expect(page.getByRole('heading', { name: 'Order 41' })).toBeVisible();
+await expect(page.getByTestId('order-total')).toHaveText('$20.00');
+```
+
+We read the completed failure twice through MCP using the same execution ID.
+We requested the log detail to distinguish a wrong amount from a missing
+element. No new run was requested. Here is the redacted finding.
+
+```text
+get_execution   include_receipt_details=true   include_logs=true
+Status          failed (1 test, 0 passed)
+Locator         getByTestId('order-total')
+Expected        "$20.00"
+Received        "$25.00"
+```
+
+The seeded fault changes the saved value in memory. A real failure with
+the same output would still require checking the write, read and display
+paths. Only the coupon case ran on managed browsers. For the local checks
+we used Node.js 24 and Playwright 1.66.0. If Chromium fails to launch,
+install the matching browser as shown above before interpreting any result.
