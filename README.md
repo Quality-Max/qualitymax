@@ -11,7 +11,7 @@
 
 **Independent verification for AI-written code.**
 
-Discover user journeys, generate and run tests, review changes, and inspect the evidence behind your next release.
+[QualityMax Cloud](https://docs.qualitymax.io/qualitymax-cloud/) combines hosted test management, Playwright test generation and managed browser execution. Review one test with your team, run it against staging and inspect the result from the web app, Codex or Claude Code.
 
 [Website](https://qualitymax.io) · [Open QualityMax](https://app.qualitymax.io) · [Documentation](https://docs.qualitymax.io/) · [Standalone tools](https://docs.qualitymax.io/free-and-open-source/)
 
@@ -28,6 +28,14 @@ This repository is the public product guide and documentation entry point. The h
 | Evaluate QualityMax for my team | [Team evaluator guide](https://docs.qualitymax.io/persona-team-evaluator/) |
 
 Hosted workflows require a QualityMax account and use the allowances of your plan. Standalone tools have separate prerequisites; model providers, coding-agent subscriptions, and your own compute can have costs.
+
+## Try a checkout in QualityMax Cloud
+
+1. Create a Web project with a reachable staging URL and dedicated test data.
+2. Ask discovery to check a discounted order at checkout and again in order history. Review both assertions against a known price before running the script.
+3. Open **Runs → Test results**. Give a connected coding agent the project and run ID. Ask which assertions ran and what evidence supports the result.
+
+[Follow the worked example](https://qualitymax.io/blog/qualitymax-cloud-playwright) or [connect your coding agent](https://docs.qualitymax.io/quickstart-mcp/). For a local Playwright spec without a hosted project, use [9lives](https://github.com/Quality-Max/9lives-runner). Local results stay separate from managed runs.
 
 ## From a user journey to reviewable evidence
 
