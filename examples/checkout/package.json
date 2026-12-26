@@ -1,0 +1,10 @@
+{
+  "name": "qualitymax-checkout-example",
+  "private": true,
+  "scripts": {
+    "test": "playwright test checkout.spec.js --workers=1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}
