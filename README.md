@@ -35,7 +35,7 @@ Hosted workflows require a QualityMax account and use the allowances of your pla
 2. Ask discovery to check a discounted order at checkout and again in order history. Review both assertions against a known price before running the script.
 3. Open **Runs → Test results**. Give a connected coding agent the project and run ID. Ask which assertions ran and what evidence supports the result.
 
-[Run the checkout spec and reproduce the lost discount](examples/checkout/) with Playwright, then [inspect a saved Cloud failure through MCP](https://docs.qualitymax.io/execution/#inspect-a-saved-run-with-mcp).
+[Run the checkout spec and reproduce the lost discount](examples/checkout/) with Playwright. [Inspect the retry report and both traces](examples/checkout/README.md#inspect-two-attempts-at-the-same-defect) or [inspect a saved Cloud failure through MCP](https://docs.qualitymax.io/execution/#inspect-a-saved-run-with-mcp).
 
 [Follow the worked example](https://qualitymax.io/blog/qualitymax-cloud-playwright) or [connect your coding agent](https://docs.qualitymax.io/quickstart-mcp/). For a local Playwright spec without a hosted project, use [9lives](https://github.com/Quality-Max/9lives-runner). Local results stay separate from managed runs.
 
