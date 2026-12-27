@@ -26,6 +26,31 @@ To see that failure directly in a POSIX shell, run
 The [GitHub Actions check](https://github.com/Quality-Max/qualitymax/actions/workflows/checkout-example.yml)
 runs three controls and one deliberately broken case on a GitHub runner.
 
+## Inspect two attempts at the same defect
+
+Run the following from `examples/checkout` in a POSIX shell. Keep the report
+and traces outside the repository. This example uses a temporary directory.
+
+```sh
+out=$(mktemp -d)
+echo "$out"
+DROP_DISCOUNT=1 npx playwright test checkout.spec.js -g coupon --workers=1 \
+  --retries=1 --trace on --reporter=json --output="$out/artifacts" > "$out/coupon.json"
+```
+
+The test command should exit with code 1. In the [retry report reader](https://qualitymax.io/tools/flaky-test-detector),
+choose `coupon.json`. Look for one test that ended in failure and zero that
+passed on retry. Both attempts should reach the saved price assertion.
+
+Open each `trace.zip` under `artifacts` in the [trace analyzer](https://qualitymax.io/tools/playwright-trace-analyzer)
+to locate the failed action. Use `npx playwright show-trace <path-to-zip>`
+with the actual file path to inspect the snapshot. Confirm that `order-total`
+shows $25.00 where the test expected $20.00. A browser startup failure can
+give the same exit code and tells you nothing about the order.
+
+The two helpers process files in your tab. Use this synthetic example.
+Traces from real applications can include customer data or session details.
+
 ## What to change in a generated test
 
 If the script reads the expected amount from checkout, both screens can be
