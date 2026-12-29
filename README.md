@@ -29,6 +29,19 @@ This repository is the public product guide and documentation entry point. The h
 
 Hosted workflows require a QualityMax account and use the allowances of your plan. Standalone tools have separate prerequisites; model providers, coding-agent subscriptions, and your own compute can have costs.
 
+## Compare testing tools on one checkout
+
+Give each team the same rule. A $25 order saved with a $5 discount must still cost $20 when the offer expires. Run a clean build first, then the version that loses the discount. Record the first failure before retrying.
+
+| Decision | Evidence to bring back |
+| --- | --- |
+| [Cloud testing tools](https://docs.qualitymax.io/cloud-testing-tools/) | Which browser reached staging, where it ran and how much time you paid for |
+| [AI testing platforms](https://docs.qualitymax.io/ai-testing-platforms/) | The exact order history assertion and any manual edits needed to run it outside the platform |
+| [Regression testing tools](https://docs.qualitymax.io/regression-testing-tools/) | The failed assertion, the retry and a way to spot a missing test |
+| [Test management tools](https://docs.qualitymax.io/test-management-tools/) | A route from the manual case ID to both attempts |
+
+Copy the [evaluation worksheet](examples/checkout/evaluation.csv) for each tool. Replace “unverified” only after you have evidence. Keep blocked runs separate from missed defects. The [G2 listing](https://www.g2.com/products/qualitymax-cloud/reviews) identifies the hosted product as QualityMax Cloud.
+
 ## Try a checkout in QualityMax Cloud
 
 1. Create a Web project with a reachable staging URL and dedicated test data.

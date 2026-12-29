@@ -1,0 +1,9 @@
+tool,build,check,expected,observed,status,evidence_reference,manual_changes,elapsed_seconds,billed_units
+,clean,Checkout total,20 USD,,unverified,,,,
+,clean,Reopened order after removing offer,20 USD,,unverified,,,,
+,defect,Reopened order after removing offer,Assertion fails on 25 USD instead of 20 USD,,unverified,,,,
+,defect,Retry without a fix,First failure remains accessible,,unverified,,,,
+,defect,Export and replay,Same order assertion fails outside hosted runner,,unverified,,,,
+,clean,Skip one planned check,Missing check is visible,,unverified,,,,
+,both,Find case by ID,Locate original case and both attempts,,unverified,,,,
+,both,Execution location,Identify browser and network used for staging,,unverified,,,,
