@@ -1,8 +1,8 @@
 # Did the saved order keep its discount?
 
-Run [the Playwright spec](checkout.spec.js) with Node.js 22 or 24, npm and Chromium.
-This hand-written example runs a synthetic shop in a blank tab. It uses no account,
-network requests, database or payment service. The order lives only in that tab.
+Run [the hand-written tests](checkout.spec.js) and [the adapted Cloud test](generated.spec.js) with Node.js 22 or 24, npm and Chromium.
+Both use a [synthetic shop](shop.js) in Chromium. Each order lives in one tab.
+No external shop, account, database or payment service is needed.
 
 From the root of this repository, run these commands.
 
@@ -24,7 +24,7 @@ The last command runs only the discount case and checks the exact failure.
 To see that failure directly in a POSIX shell, run
 `DROP_DISCOUNT=1 npm test -- -g coupon`. Expect a nonzero exit.
 The [GitHub Actions check](https://github.com/Quality-Max/qualitymax/actions/workflows/checkout-example.yml)
-runs three controls and one deliberately broken case on a GitHub runner.
+runs four passing checks and verifies the exact failure in both coupon tests.
 
 ## Inspect two attempts at the same defect
 
@@ -71,9 +71,34 @@ server persistence. Check that separately after starting a new session.
 [QualityMax Cloud setup](https://docs.qualitymax.io/qualitymax-cloud/) ·
 [Inspect a saved failure](https://docs.qualitymax.io/execution/#inspect-a-saved-run-with-mcp)
 
+## Reproduce the generated test
+
+The [complete adapted script](generated.spec.js) comes from the stored Cloud
+script retrieved via MCP using `get_script`. We replaced the temporary host
+and URL assertion with a fixed test URL. Playwright intercepts navigation and
+serves the fixture locally. The offer changes, locators, step order and price
+assertions are preserved. We explicitly requested both price checks during
+generation. This exercise measures whether the test detects a specified
+regression. It does not measure autonomous discovery or verify the ZIP export.
+
+Run only this script with `npx playwright test generated.spec.js`. Then run
+`node verify-defect.js` to check the broken fixture with both scripts.
+The verifier requires a failed assertion on the saved total with the exact
+expected and received amounts. An unrelated timeout fails verification.
+
+### Inspect a saved run without replay
+
+Using [read access to the saved execution](https://docs.qualitymax.io/guides/mcp-saved-runs/),
+we called `get_execution` for each completed attempt. The control reported
+one pass and the broken page reported one failure on `order-total` ($20.00
+expected, $25.00 received). The inspection calls requested no execution.
+We did not independently measure the account-wide run count. These are
+vendor observations with private IDs omitted. Local reproduction checks
+the browser behavior only.
+
 ## Managed run record
 
-On December 26, 2026, we served the [same shop](checkout.spec.js) at two
+On December 26, 2026, we served the [same shop](shop.js) at two
 temporary URLs. The second page set `window.dropDiscount = true`. Both pages
 started at Order 41. No sign-in or payment was involved.
 
@@ -96,8 +121,8 @@ execution durations. They do not measure throughput or billable minutes.
 We could not verify the total charge or hosted browser and runner versions.
 
 This excerpt inlines the two button locators. Navigation, step wrappers and
-intermediate visibility checks are omitted. The public spec above is a
-separate hand-written reproduction with two additional cases.
+intermediate visibility checks are omitted. The hand-written spec includes
+two additional cases.
 
 ```js
 await page.getByLabel('Offer').selectOption('coupon');
