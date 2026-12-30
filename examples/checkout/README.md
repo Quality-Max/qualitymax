@@ -152,3 +152,32 @@ the same output would still require checking the write, read and display
 paths. Only the coupon case ran on managed browsers. For the local checks
 we used Node.js 24 and Playwright 1.66.0. If Chromium fails to launch,
 install the matching browser as shown above before interpreting any result.
+
+## When both screens agree on the wrong price
+
+After installing Chromium as above, run these commands from this directory.
+
+```sh
+node oracle-matrix.js > observed.json
+diff -u oracle-results.json observed.json
+```
+
+[The experiment](oracle-matrix.js) runs one control and four deliberately
+altered versions of this shop. Each gets a fresh page and browser context.
+It selects the coupon, reads checkout, saves, switches to full price and
+reopens Order 41. It scores four rules on the same observations. In the
+[recorded output](oracle-results.json), true means the rule passed. A false
+value on a changed build is a detection. A browser error stops the run.
+
+| Rule | Checkout display wrong | Discount lost on save | Both show $25 | Heading says Order 42 |
+| --- | --- | --- | --- | --- |
+| Checkout is $20 | Caught | Missed | Caught | Missed |
+| Both screens agree | Caught | Caught | Missed | Missed |
+| Both prices are $20 | Caught | Caught | Caught | Missed |
+| Both prices are $20 and heading says Order 41 | Caught | Caught | Caught | Caught |
+
+All rules pass on the control. The first two catch two changes each but
+miss different bugs. The last rule can still miss a wrong record with the
+right heading and price. Try adding a second order with a different buyer.
+The faults and rules are hand-picked for teaching. This experiment measures
+neither AI generation quality nor defect rates in production.
