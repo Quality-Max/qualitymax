@@ -1,0 +1,52 @@
+[
+  {
+    "build": "control",
+    "checkout": "$20.00",
+    "saved": "$20.00",
+    "title": "Order 41",
+    "checkoutOnly": true,
+    "screensAgree": true,
+    "bothPrices": true,
+    "pricesAndHeading": true
+  },
+  {
+    "build": "checkout display",
+    "checkout": "$25.00",
+    "saved": "$20.00",
+    "title": "Order 41",
+    "checkoutOnly": false,
+    "screensAgree": false,
+    "bothPrices": false,
+    "pricesAndHeading": false
+  },
+  {
+    "build": "lost discount",
+    "checkout": "$20.00",
+    "saved": "$25.00",
+    "title": "Order 41",
+    "checkoutOnly": true,
+    "screensAgree": false,
+    "bothPrices": false,
+    "pricesAndHeading": false
+  },
+  {
+    "build": "shared price",
+    "checkout": "$25.00",
+    "saved": "$25.00",
+    "title": "Order 41",
+    "checkoutOnly": false,
+    "screensAgree": true,
+    "bothPrices": false,
+    "pricesAndHeading": false
+  },
+  {
+    "build": "wrong heading",
+    "checkout": "$20.00",
+    "saved": "$20.00",
+    "title": "Order 42",
+    "checkoutOnly": true,
+    "screensAgree": true,
+    "bothPrices": true,
+    "pricesAndHeading": false
+  }
+]

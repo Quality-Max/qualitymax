@@ -23,3 +23,6 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm test
       - run: node verify-defect.js
+      - run: |
+          node oracle-matrix.js > "$RUNNER_TEMP/observations.json"
+          diff -u oracle-results.json "$RUNNER_TEMP/observations.json"
